@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paint ustasi</title>
+<meta name="claude:search" content="Paint ustasi: 5-sinf informatika darsi uchun oʻzbekcha oʻyin. Oʻquvchi Paintga oʻxshash oynada qalam, rang quyish, shakllar, oʻchirgʻich, tomizgʻich, belgilash, matn va saqlashni 12 bosqichda mashq qiladi, rangsiz shaharni boʻyaydi. Microsoft Paint simulator, drawing trainer and quiz game in Uzbek, bright colouring-book look.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light;--y:#ffcb2e;--ink:#2a1b45;--r:#e8294b;--w:#fff;--b:#1769c9}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--y);color:var(--ink);font:500 16px/1.45 Nunito,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,"Trebuchet MS",sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0}button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+[hidden]{display:none!important}
+.btn{min-height:44px;padding:8px 20px;border:3px solid var(--ink);border-radius:14px;background:var(--w);font-weight:800;box-shadow:0 4px 0 var(--ink)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.btn.go{background:var(--r);color:#fff}.btn.sm{padding:4px 14px;box-shadow:0 3px 0 var(--ink)}
+.star{width:20px;height:20px;fill:#fff;stroke:var(--ink);stroke-width:2}.star.on{fill:#ff9d00}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<main id="home">
+<style>
+.hd{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;padding:18px max(4vw,16px)}
+.hd h1{font-size:clamp(36px,5vw,52px)}.hd p{max-width:46ch;font-weight:700}
+.start{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.start label{font-weight:800;font-size:14px;display:grid;gap:2px}
+.start input{min-height:46px;width:190px;border:3px solid var(--ink);border-radius:14px;padding:4px 14px;background:#fff;font-size:17px;font-weight:700}
+#scene{display:block;width:100%;height:clamp(150px,36.7vw,max(250px,48vh));background:#8fd6ff;border-block:5px solid var(--ink)}
+#scene *{stroke:var(--ink);stroke-width:5;stroke-linejoin:round;stroke-linecap:round}
+#scene .off *{fill:#fff}#scene .ln *{fill:none}#scene text{stroke:none;fill:var(--ink)!important}
+#scene .bw .off *{stroke:#fff}
+.lv{display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:14px;padding:22px max(4vw,16px)}
+.lv button{display:grid;grid-template-columns:auto 1fr;gap:0 12px;align-items:center;text-align:left;padding:10px 12px;min-height:74px;border:3px solid var(--ink);border-radius:16px;background:#fff;box-shadow:0 4px 0 var(--ink);font-weight:800;line-height:1.2}
+.lv b{font:700 30px/1 Fredoka,sans-serif;grid-row:span 2;width:34px;text-align:center}
+.lv .now{background:var(--r);color:#fff}.lv button:disabled{background:#ffe28a;box-shadow:none;cursor:not-allowed;border-style:dashed}
+.lv small{display:flex;font-size:13px;font-weight:700}
+.ft{display:flex;gap:12px;flex-wrap:wrap;padding:0 max(4vw,16px) 28px}
+</style>
+<header class="hd"><div><h1>Paint ustasi</h1><p id="sub">Shahar rangini yoʻqotdi. Har bir bosqichni oʻtsang, uning bir qismi boʻyaladi.</p></div>
+<div class="start"><label for="nm">Ismingiz<input id="nm" maxlength="24" autocomplete="off" placeholder="Masalan, Dilnoza"></label><button class="btn go" id="play">Boshlash</button></div></header>
+<svg id="scene" viewBox="0 0 1200 440" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Qalamjon va rangsiz shahar">
+<g data-k="12" class="bw"><g class="ln" style="--x:0"><path d="M150 330A400 330 0 0 1 950 330" style="stroke:#e8294b;stroke-width:18"/><path d="M168 330A382 312 0 0 1 932 330" style="stroke:#ffcb2e;stroke-width:18"/><path d="M186 330A364 294 0 0 1 914 330" style="stroke:#22b14c;stroke-width:18"/><path d="M204 330A346 276 0 0 1 896 330" style="stroke:#5a48cc;stroke-width:18"/></g></g>
+<g data-k="1"><g fill="#ffd21f"><path d="M1090 10v-30M1165 85h40M1015 85h-34M1143 32l26-26M1037 32l-24-24M1143 138l24 24M1037 138l-24 24"/><circle cx="1090" cy="85" r="52"/></g></g>
+<g data-k="2"><path fill="#8a6fd1" d="M-900 340L-640 150-420 300-200 130-20 300L170 120 290 250 430 90 600 270 730 150 900 340L1080 230 1260 130 1440 300 1660 120 1900 340z"/><path fill="#fff" d="M385 141L430 90l48 51-22 16-24-14-24 16z"/><path fill="#5fc05a" d="M-900 300Q-400 350-20 330Q300 250 620 310T1220 290Q1500 270 2000 320V460H-900z"/></g>
+<g data-k="11"><path fill="#2f9be8" d="M560 305Q700 340 600 375T700 460H930Q760 400 800 365T640 303z"/></g>
+<g data-k="5"><path fill="#f2b27a" d="M905 190h70v130h-70zM1065 190h70v130h-70z"/><path fill="#ffd9a8" d="M960 225h120v95H960z"/><path fill="#2f9be8" d="M895 190l45-70 45 70zM1055 190l45-70 45 70z"/><path fill="#7a4a2b" d="M998 320v-42a22 22 0 0 1 44 0v42z"/></g>
+<g data-k="3"><path fill="#ff9a3d" d="M330 235h170v120H330z"/><path fill="#e8294b" d="M305 238l110-88 110 88z"/><path fill="#8a5230" d="M350 285h44v70h-44z"/><path fill="#bfeaff" d="M425 268h48v42h-48z"/></g>
+<g data-k="10"><path fill="#9a6238" d="M236 290h24v82h-24z"/><path fill="#2fa84f" d="M248 160c60 0 78 46 60 76 22 40-20 70-60 62-40 8-82-22-60-62-18-30 0-76 60-76z"/></g>
+<g data-k="4"><path fill="#ff5c7a" d="M650 30c62 0 80 60 60 100-14 28-38 46-44 58h-32c-6-12-30-30-44-58-20-40-2-100 60-100z"/><path fill="#ffd21f" d="M650 30c26 0 32 60 24 100-4 28-8 46-10 58h-28c-2-12-6-30-10-58-8-40-2-100 24-100z"/><path fill="#b97a57" d="M632 206h36v28h-36z"/></g>
+<g data-k="9"><path fill="#ffe9a8" d="M838 330h170v56H838z"/><path fill="#b97a57" d="M862 386h14v40h-14zM970 386h14v40h-14z"/></g>
+<text x="923" y="368" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="29">5-sinf</text>
+<g data-k="8"><path fill="#ff7ab0" d="M395 385a13 13 0 1 1 22 0 13 13 0 1 1-11 20 13 13 0 1 1-11-20zM475 400a13 13 0 1 1 22 0 13 13 0 1 1-11 20 13 13 0 1 1-11-20zM1075 375a13 13 0 1 1 22 0 13 13 0 1 1-11 20 13 13 0 1 1-11-20z"/></g>
+<g data-k="7"><path fill="#b06be0" d="M800 110c-40-50-80-20-60 14-22 24 20 50 60-4zM800 110c40-50 80-20 60 14 22 24-20 50-60-4z"/><path d="M800 100v36" fill="none"/></g>
+<g data-k="6"><path fill="#ff9d4a" d="M1120 420c-6-50 10-70 22-78l-4-34 22 14h20l22-14-4 34c14 10 26 34 20 78z"/><path d="M1158 340v2M1182 340v2M1164 352l6 5 6-5" fill="none"/></g>
+<g id="hero"><path fill="#ffcb2e" d="M60 170h92v200H60z"/><path fill="#f0a400" d="M122 170h30v200h-30z"/><path fill="#ffe2bd" d="M60 170l46-84 46 84q-15 14-30 0-16 14-31 0-16 14-31 0z"/><path fill="#2a1b45" d="M91 113l15-27 15 27z"/><path fill="#c8ccd8" d="M60 370h92v20H60z"/><path fill="#ff7a96" d="M60 390h92v14q-46 22-92 0z"/><path fill="none" d="M60 270Q26 262 20 226M152 270q40-6 46-50"/><circle cx="86" cy="222" r="11" fill="#fff"/><circle cx="126" cy="222" r="11" fill="#fff"/><path d="M88 222v1M124 222v1" stroke-width="9"/><path fill="#e8294b" d="M86 250h40q-4 26-20 26t-20-26z"/></g>
+</svg>
+<section class="lv" id="lv" aria-label="Bosqichlar"></section>
+<div class="ft"><button class="btn sm" id="tch">Oʻqituvchi uchun</button><button class="btn sm" id="cert" hidden>Sertifikatim</button></div>
+</main>
+
+<main id="game" hidden>
+<style>
+.bar{display:flex;gap:12px;align-items:center;padding:8px 16px;flex-wrap:wrap}.bar h2{font-size:22px;flex:1 1 180px}
+.gm{display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px;padding:0 16px 16px;align-items:start;max-width:1400px;margin:auto}
+.ms{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:14px;display:grid;gap:12px}
+.say{display:grid;grid-template-columns:54px 1fr;gap:10px;align-items:start;font-weight:700}.say svg{width:54px;height:96px}
+.say svg *{stroke:var(--ink);stroke-width:5;stroke-linejoin:round}
+.how{margin:0;padding-left:20px;font-size:15px}
+#tasks{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+#tasks li{display:grid;grid-template-columns:24px 1fr;gap:8px;padding:7px 8px;border-radius:10px;font-size:15px;line-height:1.3;border:2px solid transparent}
+#tasks li::before{content:"";width:20px;height:20px;border:3px solid var(--ink);border-radius:6px;background:#fff}
+#tasks .cur{background:#fff0bd;border-color:var(--ink);font-weight:800}
+#tasks .ok{color:#176b35}#tasks .ok::before{background:#22b14c linear-gradient(45deg,transparent 44%,#fff 44% 58%,transparent 58%);border-color:#176b35}
+#tasks i{display:inline-block;width:15px;height:15px;border:2px solid var(--ink);border-radius:4px;vertical-align:-2px}
+#hint{background:#d9efff;border-radius:10px;padding:8px 10px;font-size:15px;font-weight:700}
+.win{border:3px solid var(--ink);border-radius:12px;overflow:hidden;background:#f5f6f8}
+.tb{display:flex;align-items:center;gap:4px;background:#fff;padding:2px 8px;font-size:14px}.tb span{flex:1;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tb button{border:0;background:none;width:40px;height:36px;border-radius:6px;padding:8px}.tb button:hover,.rb button:hover{background:#dcebfb}
+.tb svg,.rb svg{width:100%;height:100%;display:block;fill:none;stroke:#33415c;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tb .fl{width:auto;background:var(--b);color:#fff;font-weight:800;padding:0 16px}.tb .fl:hover{background:#0f56a8}
+.fm{position:relative}.mn{position:absolute;z-index:9;left:0;top:40px;background:#fff;border:2px solid var(--ink);border-radius:10px;padding:6px;width:270px;box-shadow:0 8px 0 #0003}.mn button{display:block;width:100%;height:auto;min-height:42px;text-align:left;padding:8px 12px}
+.rb{display:flex;flex-wrap:wrap;gap:4px 0;padding:6px 4px;background:#eef2f7;border-block:1px solid #c5cddb}
+.gp{display:grid;gap:2px;justify-items:center;padding:0 8px;border-right:1px solid #c5cddb;font-size:13px;color:#33415c}.gp>div{display:flex;flex-wrap:wrap;gap:2px;justify-content:center}
+.rb .g4,.rb .g3{display:grid;grid-template-columns:repeat(4,auto)}.rb .g3{grid-template-columns:repeat(3,auto)}.rb button{position:relative;width:38px;height:34px;border:2px solid transparent;border-radius:7px;background:none;padding:6px}
+.rb button[aria-pressed=true]{background:#bcdcff;border-color:var(--b)}
+.rb .seen::after{content:"";position:absolute;right:1px;bottom:1px;width:10px;height:10px;border-radius:9px;background:#22b14c;border:2px solid #fff}
+.glow{animation:gl .7s infinite alternate;outline:4px solid var(--r)!important;outline-offset:1px}@keyframes gl{to{outline-color:#ffb700}}
+.rb .cs{width:56px;height:50px;white-space:nowrap;font-size:13px;font-weight:800;padding:2px;line-height:1.1}.cs i{display:block;width:24px;height:20px;margin:0 auto 1px;border:1px solid #556;border-radius:3px}
+.pal{display:grid!important;grid-template-columns:repeat(10,23px);gap:2px!important}.rb .pal button{width:23px;height:22px;border:1px solid #7b8496;border-radius:4px;padding:0}.rb .pal button:hover{outline:2px solid var(--b)}
+#sz,#fs{height:38px;border:1px solid #8a94a6;border-radius:7px;background:#fff;font-size:15px;padding:0 4px}
+.ws{background:#cdd5e1;padding:10px;overflow:auto;max-height:max(300px,calc(100dvh - 262px));position:relative}
+#st{position:relative;margin:auto;width:min(100%,calc((100dvh - 284px)*1.6));min-width:min(100%,400px);aspect-ratio:8/5;background:#fff;box-shadow:0 2px 6px #0004}
+#st.z{width:200%}
+#st canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;touch-action:none}#ov{cursor:crosshair}
+#tx{position:absolute;border:1px dashed #1769c9;background:transparent;padding:0;margin:0;outline:0;line-height:1.2;font-family:Arial,sans-serif;font-weight:700;z-index:3}
+#card{position:absolute;inset:0;z-index:4;background:#fff;display:grid;align-content:center;justify-items:center;gap:12px;padding:4%;text-align:center;overflow:auto}
+#card h3{font-size:clamp(19px,2.6vw,30px);max-width:26ch}#card>svg{width:72px;height:72px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}#card p{max-width:52ch}
+.op{display:grid;gap:8px;width:min(100%,520px)}.op button{min-height:44px;border:2px solid var(--ink);border-radius:12px;background:#fff;padding:6px 14px;text-align:left;font-weight:700}.op .y{background:#bff0cc}.op .n{background:#ffd0d8}
+.sb{display:flex;gap:18px;padding:3px 12px;font-size:13px;background:#fff;color:#33415c;min-height:26px}
+dialog{border:4px solid var(--ink);border-radius:22px;padding:24px;max-width:min(560px,calc(100vw - 24px));width:100%;color:var(--ink);background:#fff;max-height:92dvh;overflow:auto}dialog::backdrop{background:#2a1b45b3}
+dialog h2{font-size:32px;margin-bottom:10px}.dg{display:grid;gap:12px}.rw{display:flex;gap:12px;flex-wrap:wrap}.big .star{width:54px;height:54px}
+.box{background:#fff0bd;border-radius:12px;padding:10px 14px}.sv{display:grid;gap:4px;font-weight:800}.sv input,.sv select{min-height:44px;border:2px solid var(--ink);border-radius:10px;padding:4px 10px;background:#fff;width:100%}
+.ct{text-align:center;border:6px double var(--r);border-radius:14px;padding:22px 12px;display:grid;gap:8px;justify-items:center}.ct b{font:700 34px/1.1 Fredoka,sans-serif}
+@media(max-width:1000px){.gm{grid-template-columns:minmax(0,1fr);gap:10px}.how{display:none}.ms{gap:8px}.say svg{height:70px}.ws{max-height:none}#st{width:100%}}
+button,select,.lv{touch-action:manipulation}.kb{display:none;flex-wrap:wrap;gap:4px 12px;font-size:14px;font-weight:800;align-items:center}.kb span{display:inline-flex;gap:4px;align-items:center}.kb svg{width:22px;height:22px;fill:none;stroke:var(--b);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(any-pointer:coarse),(max-width:600px){.kb.on{display:flex}}
+@media(max-width:600px){.bar{padding:6px 8px;gap:6px;flex-wrap:nowrap}.bar h2{font-size:16px;flex:1 1 0}.bar .btn{padding:4px 9px;font-size:13px}.ms{padding:8px;gap:6px;grid-template-columns:minmax(0,1fr)}.say{grid-template-columns:30px 1fr;font-size:15px;line-height:1.3}.say svg{width:30px;height:48px}#tasks li:not(.cur){display:none}#tasks:not(:has(.cur)) li:last-child{display:grid}#hb{min-height:40px}
+.rb{justify-content:center;gap:2px 0;padding:4px 0;font-size:0}.gp{font-size:0;padding:0 2px;border:0}.gp>div{flex-wrap:nowrap;gap:1px}.rb .g4{grid-template-columns:repeat(8,auto)}.rb .g3{grid-template-columns:repeat(6,auto)}.rb button{width:min(37px,9.1vw);height:40px;padding:min(7px,1.7vw)}#shf{width:42px!important}.rb .cs{width:46px;height:54px;font-size:12px}.pal{grid-template-columns:repeat(10,min(26px,6.5vw))}.rb .pal button{width:100%;height:27px}#sz,#fs{width:62px;font-size:16px;padding:0}.gp:nth-child(2){order:-2}.gp:nth-child(4){order:-1}.qz .rb,.qz .tb{display:none}.sb{gap:12px}}
+@media(max-width:500px){.gm{padding:0 8px 12px}.ws{padding:5px}#card{gap:6px}#card>svg{width:40px;height:40px}.ws.cd{overflow:visible}.cd #st{aspect-ratio:auto;min-height:290px}.qz .cd #st{min-height:440px}}
+</style>
+<div class="bar"><button class="btn sm" id="back">Shaharga</button><h2 id="lt"></h2><button class="btn sm" id="snd" aria-pressed="true">Ovoz: bor</button><button class="btn sm" id="re">Qaytadan</button></div>
+<div class="gm">
+<aside class="ms"><div class="say"><svg viewBox="50 76 112 336" id="mas"></svg><p id="say" aria-live="polite"></p></div><ol class="how" id="how"></ol><ul id="tasks"></ul><p id="hint" hidden></p><p class="kb" id="kb">Klaviatura oʻrniga: <span><svg viewBox="0 0 24 24"><path d="M9 5L4 10l5 5M4 10h10a5 5 0 0 1 0 10h-3"/></svg>Ctrl + Z</span><span><svg viewBox="0 0 24 24"><path d="M8 8h12v13H8zM16 8V3H4v13h4"/></svg>Ctrl + C</span><span><svg viewBox="0 0 24 24"><path d="M8 4H5v17h14V4h-3M8 2h8v4H8zM9 12h6M9 16h6"/></svg>Ctrl + V</span><span><svg viewBox="0 0 24 24"><path d="M4 4h13l3 3v13H4zM8 4v5h8V4M7 20v-7h10v7"/></svg>Ctrl + S</span><span>Shift tugmachasi</span></p><button class="btn sm" id="hb">Yordam ber</button></aside>
+<section class="win" aria-label="Paint oynasi">
+<div class="tb"><div class="fm"><button class="fl" id="file" aria-haspopup="true">Fayl</button><div class="mn" id="mn" hidden><button data-m="new">Yangi (New)</button><button data-m="save">Saqlash (Save) Ctrl+S</button><button data-m="png">Boshqa nom bilan saqlash: PNG</button><button data-m="jpg">Boshqa nom bilan saqlash: JPEG</button></div></div>
+<button id="qs" title="Saqlash (Ctrl+S)" aria-label="Saqlash"><svg viewBox="0 0 24 24"><path d="M4 4h13l3 3v13H4zM8 4v5h8V4M7 20v-7h10v7"/></svg></button><button id="un" title="Bekor qilish (Ctrl+Z)" aria-label="Bekor qilish"><svg viewBox="0 0 24 24"><path d="M9 5L4 10l5 5M4 10h10a5 5 0 0 1 0 10h-3"/></svg></button><button id="rd" title="Qaytarish (Ctrl+Y)" aria-label="Qaytarish"><svg viewBox="0 0 24 24"><path d="M15 5l5 5-5 5M20 10H10a5 5 0 0 0 0 10h3"/></svg></button><span id="fn"></span></div>
+<div class="rb" id="rb"></div>
+<div class="ws" id="ws"><div id="st"><canvas id="cv" width="640" height="400"></canvas><canvas id="ov" width="640" height="400"></canvas><div id="card" hidden></div></div></div>
+<div class="sb"><span id="xy">0, 0 px</span><span>640 × 400 px</span><span id="tn"></span></div>
+</section></div>
+</main>
+<dialog id="dlg"><div id="db" class="dg"></div></dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i),W=640,H=400,N=W*H;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const shuf=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+/* ---- tools ---- */
+const T={
+sel:['Belgilash','Select','Rasmning bir qismini ramka ichiga oladi. Keyin uni surish yoki nusxalash mumkin.','<path d="M4 4h16v16H4z" stroke-dasharray="3 3"/>','Rasmning bir boʻlagini ramkaga olib, boshqa joyga surmoqchiman.'],
+pen:['Qalam','Pencil','Sichqonchaning chap tugmasini bosib turib yursang, ingichka chiziq chizadi.','<path d="M4 20l1-5L16 4l4 4L9 19zM14 6l4 4"/>','Qoʻlda ingichka chiziq chizmoqchiman.'],
+fill:['Rang quyish','Fill','Yopiq shaklning ichini bir marta bosishda rangga toʻldiradi.','<path d="M11 4l8 8-7 7-8-8zM8 1l4 4M4 11h14"/><path d="M21 15c2 3 1 5 0 5s-2-2 0-5z" fill="#1769c9"/>','Yopiq doiraning ichini bir bosishda qizil qilmoqchiman.'],
+text:['Matn','Text','Rasm ustiga klaviaturadan yozuv yozadi.','<path d="M5 7V4h14v3M12 4v16M9 20h6"/>','Rasmga ismimni klaviaturadan yozmoqchiman.'],
+era:['Oʻchirgʻich','Eraser','Yurgan joyini oʻchiradi, yaʼni Rang 2 bilan boʻyaydi. Shuning uchun Rang 2 oq boʻlsin.','<path d="M9 20H6l-3-4L13 5l7 6-8 9zM8 10l7 7M9 20h12"/>','Ortiqcha chiziqni yoʻq qilmoqchiman.'],
+pick:['Tomizgʻich','Color picker','Rasmdagi rangni bosib, aynan shu rangni Rang 1 ga olib beradi.','<path d="M4 20l1-4 8-8 3 3-8 8zM12 6l6 6M14 8l3-4q2-1 3 0t0 3l-4 3"/>','Rasmdagi tayyor rangning aynan oʻzini olmoqchiman.'],
+zoom:['Lupa','Magnifier','Rasmni yaqinlashtirib koʻrsatadi. Rasmning oʻzi kattalashmaydi. Oʻng tugma bilan uzoqlashtiriladi.','<circle cx="10" cy="10" r="6"/><path d="M15 15l6 6M10 7v6M7 10h6"/>','Mayda joyni yaqindan koʻrmoqchiman.'],
+brush:['Moʻyqalam','Brushes','Qalamdan yoʻgʻonroq, yumaloq uchli chiziq chizadi. Qalinligi „Oʻlcham“dan tanlanadi.','<path d="M20 3c-5 3-9 7-10 10l2 2c4-2 7-6 8-12zM9 14c-3 0-3 3-6 5 4 2 9 1 8-3z"/>','Yoʻgʻon, yumaloq chiziq bilan boʻyamoqchiman.'],
+line:['Toʻgʻri chiziq','Line','Bosib turib tortsang, ikki nuqta orasida toʻgʻri chiziq chizadi.','<path d="M4 20L20 4"/>'],
+rect:['Toʻrtburchak','Rectangle','Burchakdan burchakka tortib chiziladi. Shift bosib turilsa, kvadrat chiqadi.','<path d="M3 6h18v12H3z"/>'],
+ell:['Oval','Oval','Tortib chiziladi. Shift bosib turilsa, aniq aylana chiqadi.','<ellipse cx="12" cy="12" rx="10" ry="7"/>'],
+tri:['Uchburchak','Triangle','Burchakdan burchakka tortib uchburchak chiziladi.','<path d="M12 4l9 16H3z"/>'],
+star:['Yulduz','Star','Tortib yulduz chiziladi.','<path d="M12 2l3 7h7l-6 5 3 8-7-5-7 5 3-8-6-5h7z"/>']};
+const SH=['line','rect','ell','tri','star'],BT=['sel','pen','fill','text','era','pick','zoom','brush'];
+const ic=p=>`<svg viewBox="0 0 24 24">${p}</svg>`;
+const tb=k=>`<button id="t-${k}" data-t="${k}" aria-pressed="false" title="${T[k][0]} (${T[k][1]})" aria-label="${T[k][0]}">${ic(T[k][3])}</button>`;
+const PAL=[['000000','Qora'],['7F7F7F','Kulrang'],['880015','Toʻq qizil'],['ED1C24','Qizil'],['FF7F27','Toʻq sariq'],['FFF200','Sariq'],['22B14C','Yashil'],['00A2E8','Havorang'],['3F48CC','Koʻk'],['A349A4','Binafsha'],['FFFFFF','Oq'],['C3C3C3','Och kulrang'],['B97A57','Jigarrang'],['FFAEC9','Pushti'],['FFC90E','Tilla'],['EFE4B0','Och sariq'],['B5E61D','Och yashil'],['99D9EA','Och havorang'],['7092BE','Kulrang koʻk'],['C8BFE7','Och binafsha']];
+$('rb').innerHTML=`<div class="gp"><div><button id="b-paste" title="Qoʻyish (Ctrl+V)" aria-label="Qoʻyish">${ic('<path d="M8 4H5v17h14V4h-3M8 2h8v4H8zM9 12h6M9 16h6"/>')}</button><button id="b-copy" title="Nusxa olish (Ctrl+C)" aria-label="Nusxa olish">${ic('<path d="M8 8h12v13H8zM16 8V3H4v13h4"/>')}</button><button id="b-cut" title="Qirqish (Ctrl+X)" aria-label="Qirqish">${ic('<circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8 16L17 3M16 16L7 3"/>')}</button></div>Bufer</div>
+<div class="gp"><div class="g4">${BT.map(tb).join('')}</div>Asboblar</div><div class="gp"><div class="g3">${SH.map(tb).join('')}<button id="shf" aria-pressed="false" title="Shift: aniq kvadrat va aylana" style="width:44px;font-size:13px;font-weight:800;padding:0;border-color:#8a94a6">Shift</button></div>Shakllar</div>
+<div class="gp"><div><select id="sz" aria-label="Chiziq qalinligi"><option value="2">2 px</option><option value="4" selected>4 px</option><option value="8">8 px</option><option value="16">16 px</option><option value="28">28 px</option></select><select id="fs" aria-label="Harf oʻlchami" hidden><option value="18">Harf 18</option><option value="28" selected>Harf 28</option><option value="40">Harf 40</option><option value="56">Harf 56</option></select></div>Oʻlcham</div>
+<div class="gp" style="border:0"><div style="flex-wrap:nowrap"><button class="cs" id="c1" aria-pressed="true"><i></i>Rang 1</button><button class="cs" id="c2" aria-pressed="false"><i></i>Rang 2</button><div class="pal">${PAL.map(([h,n])=>`<button data-c="#${h}" style="background:#${h}" title="${n}" aria-label="${n}"></button>`).join('')}</div></div>Ranglar</div>`;
+/* ---- raster engine ---- */
+const cx=$('cv').getContext('2d',{willReadFrequently:true}),ox=$('ov').getContext('2d');
+const img=cx.createImageData(W,H),px=new Uint32Array(img.data.buffer),tag=new Uint8Array(N),tim=cx.createImageData(W,H),tp=new Uint32Array(tim.data.buffer);
+const WH=0xffffffff,BK=0xff000000;
+const C=h=>{const n=parseInt(h.slice(1),16);return(0xff000000|(n&255)<<16|n&0xff00|n>>16)>>>0};
+const hex=v=>'#'+[v&255,v>>8&255,v>>16&255].map(x=>x.toString(16).padStart(2,'0')).join('').toUpperCase();
+let TG=0,tool='pen',col=['#000000','#FFFFFF'],slot=0,ev=[],undo=[],redo=[],sel=null,clip=null,shiftOn=false,box=null,fname='',dirty=false;
+const TI={pen:1,brush:2,era:3,fill:4,text:5,line:6,rect:6,ell:6,tri:6,star:6};
+const set=(x,y,c)=>{if(x>=0&&y>=0&&x<W&&y<H){const i=y*W+x;px[i]=c;tag[i]=TG}};
+const stamp=(x,y,s,c,sq)=>{x=Math.round(x);y=Math.round(y);const r=s/2,a=-Math.floor(r),b=a+s;for(let j=a;j<b;j++)for(let i=a;i<b;i++)if(sq||s<4||(i+.5)**2+(j+.5)**2<=r*r)set(x+i,y+j,c)};
+const line=(a,b,d,e,s,c,sq)=>{const n=Math.max(Math.abs(d-a),Math.abs(e-b),1);for(let i=0;i<=n;i++)stamp(a+(d-a)*i/n,b+(e-b)*i/n,s,c,sq)};
+const poly=(p,s,c,open)=>{for(let i=0;i<p.length-(open?1:0);i++){const q=p[(i+1)%p.length];line(...p[i],...q,s,c)}};
+const arc=(x,y,X,Y,a=0,b=Math.PI*2,n=96)=>Array.from({length:n+1},(_,i)=>{const t=a+(b-a)*i/n;return[(x+X)/2+(X-x)/2*Math.cos(t),(y+Y)/2+(Y-y)/2*Math.sin(t)]});
+const pts=(k,x,y,X,Y)=>k=='line'?[[x,y],[X,Y]]:k=='rect'?[[x,y],[X,y],[X,Y],[x,Y]]:k=='ell'?arc(x,y,X,Y):k=='tri'?[[(x+X)/2,y],[X,Y],[x,Y]]:Array.from({length:10},(_,i)=>{const r=i%2?.4:1,t=-Math.PI/2+i*Math.PI/5;return[(x+X)/2+(X-x)/2*r*Math.cos(t),(y+Y)/2+(Y-y)/2*r*Math.sin(t)]});
+const shp=(k,x,y,X,Y,s=3,c=BK)=>poly(pts(k,x,y,X,Y),s,c,k=='line'||k=='ell');
+const stk=new Int32Array(N*4+8),mark=new Uint8Array(N);
+const region=(x,y,fn)=>{const s=y*W+x,o=px[s];mark.fill(0);let n=0,k=0;stk[n++]=s;mark[s]=1;while(n){const i=stk[--n],a=i%W;k++;fn&&fn(i);if(a&&!mark[i-1]&&px[i-1]==o)mark[i-1]=1,stk[n++]=i-1;if(a<W-1&&!mark[i+1]&&px[i+1]==o)mark[i+1]=1,stk[n++]=i+1;if(i>=W&&!mark[i-W]&&px[i-W]==o)mark[i-W]=1,stk[n++]=i-W;if(i<N-W&&!mark[i+W]&&px[i+W]==o)mark[i+W]=1,stk[n++]=i+W}return k};
+const flood=(x,y,c)=>{if(px[y*W+x]==c)return;const l=[];region(x,y,i=>l.push(i));for(const i of l)px[i]=c,tag[i]=TG};
+const at=(x,y)=>px[y*W+x];
+const blit=(d,s)=>{for(let j=0;j<s.h;j++)for(let i=0;i<s.w;i++){const x=s.x+i,y=s.y+j;if(x>=0&&y>=0&&x<W&&y<H)d[y*W+x]=s.f[j*s.w+i]}};
+const view=()=>{if(!sel?.f)return px;tp.set(px);blit(tp,sel);return tp};
+const render=()=>{if(sel?.f){view();cx.putImageData(tim,0,0)}else cx.putImageData(img,0,0);
+ ox.clearRect(0,0,W,H);if(L?.guide){ox.save();ox.strokeStyle='#1769c9';ox.lineWidth=2;ox.setLineDash([7,6]);L.guide(ox);ox.restore()}
+ if(sel){ox.setLineDash([]);ox.strokeStyle='#fff';ox.strokeRect(sel.x+.5,sel.y+.5,sel.w,sel.h);ox.setLineDash([5,4]);ox.strokeStyle='#000';ox.lineWidth=1.5;ox.strokeRect(sel.x+.5,sel.y+.5,sel.w,sel.h)}};
+const snap=()=>({p:px.slice(),t:tag.slice(),e:ev.slice()});
+const load=s=>{px.set(s.p);tag.set(s.t);ev=s.e.slice()};
+const push=()=>{undo.push(snap());if(undo.length>25)undo.shift();redo=[];dirty=true};
+const doUndo=()=>{if(box)return endText(true);if(!undo.length)return;if(sel&&!sel.f)sel=null;sel=null;redo.push(snap());load(undo.pop());S.undone=true;changed()};
+const doRedo=()=>{if(!redo.length)return;sel=null;undo.push(snap());load(redo.pop());changed()};
+const drop=()=>{if(sel?.f){blit(px,sel);for(let j=0;j<sel.h;j++)for(let i=0;i<sel.w;i++){const x=sel.x+i,y=sel.y+j;if(x>=0&&y>=0&&x<W&&y<H)tag[y*W+x]=9}if(sel.pasted)ev.push({k:'paste'})}sel=null};
+const lift=()=>{if(sel.f)return;push();const f=new Uint32Array(sel.w*sel.h),bg=C(col[1]);for(let j=0;j<sel.h;j++)for(let i=0;i<sel.w;i++){const q=(sel.y+j)*W+sel.x+i;f[j*sel.w+i]=px[q];px[q]=bg}sel.f=f};
+const copy=()=>{if(!sel)return tell('Avval „Belgilash“ asbobi bilan rasm boʻlagini ramkaga ol.');const v=view(),f=new Uint32Array(sel.w*sel.h);for(let j=0;j<sel.h;j++)for(let i=0;i<sel.w;i++)f[j*sel.w+i]=v[Math.min(H-1,Math.max(0,sel.y+j))*W+Math.min(W-1,Math.max(0,sel.x+i))];clip={w:sel.w,h:sel.h,f};S.copied=true;tell('Nusxa xotiraga (buferga) olindi. Endi Ctrl + V bos.')};
+const del=()=>{if(!sel)return;if(!sel.f)lift();sel=null;changed()};
+const cut=()=>{if(!sel)return copy();copy();del()};
+const paste=()=>{if(!clip)return tell('Bufer hali boʻsh. Avval belgilab, Ctrl + C bos.');setTool('sel');drop();push();sel={x:6,y:6,w:clip.w,h:clip.h,f:clip.f.slice(),pasted:true};tell('Nusxa chap yuqori burchakda paydo boʻldi. Uni ichidan ushlab, joyiga sur.');changed()};
+/* phones can swallow a tap made right after a fast stroke: click for it, once */
+let tpd=null,fake=null,ft=0;const btn=e=>e.target.closest?.('button');
+addEventListener('pointerdown',e=>{tpd=e.pointerType=='touch'?btn(e):null},true);
+addEventListener('pointerup',e=>{const b=tpd;tpd=null;if(!b||btn(e)!=b)return;let got=false;const f=()=>got=true;b.addEventListener('click',f,{once:true,capture:true});setTimeout(()=>{if(!got&&b.isConnected&&!b.disabled){fake=b;ft=Date.now();b.click()}},80)},true);
+addEventListener('pointercancel',()=>tpd=null,true);
+addEventListener('click',e=>{if(e.isTrusted&&btn(e)&&btn(e)==fake&&Date.now()-ft<700){e.stopPropagation();e.preventDefault();fake=null}},true);
+/* ---- ui state ---- */
+const setCol=(i,h)=>{col[i]=h;$('c'+(i+1)).firstChild.style.background=h;if(box)box.style.color=col[0]};
+const setSlot=i=>{slot=i;$('c1').setAttribute('aria-pressed',!i);$('c2').setAttribute('aria-pressed',!!i)};
+const setTool=k=>{endText();if(k!='sel'&&sel){drop();changed()}tool=k;for(const b of document.querySelectorAll('[data-t]'))b.setAttribute('aria-pressed',b.dataset.t==k);$('tn').textContent=T[k][0]+' ('+T[k][1]+')';$('fs').hidden=k!='text';$('sz').hidden=k=='text'};
+const tell=s=>$('say').textContent=s;
+$('rb').onclick=e=>{const b=e.target.closest('button');if(!b)return;b.classList.remove('glow');
+ if(b.dataset.t){setTool(b.dataset.t);L.onTool?.(b.dataset.t)}else if(b.dataset.c)setCol(slot,b.dataset.c);
+ else if(b.id=='c1')setSlot(0);else if(b.id=='c2')setSlot(1);else if(b.id=='shf'){shiftOn=!shiftOn;b.setAttribute('aria-pressed',shiftOn)}
+ else({'b-copy':copy,'b-cut':cut,'b-paste':paste})[b.id]?.()};
+$('rb').oncontextmenu=e=>{const c=e.target.dataset.c;if(c){e.preventDefault();setCol(1,c)}};
+/* text */
+let boxAt;
+const openText=(x,y)=>{box=document.createElement('input');box.id='tx';box.maxLength=30;box.setAttribute('aria-label','Matn');const r=$('st').clientWidth/W,f=+$('fs').value;boxAt=[x,Math.max(0,y-f*.6|0)];Object.assign(box.style,{left:x/W*100+'%',top:boxAt[1]/H*100+'%',width:(1-x/W)*100+'%',fontSize:f*r+'px',height:f*1.2*r+'px',color:col[0]});$('st').append(box);box.focus();box.onkeydown=e=>{e.stopPropagation();if(e.key=='Enter')endText();if(e.key=='Escape')endText(true)}};
+const endText=no=>{if(!box)return;const b=box,s=b.value.trim();box=null;b.remove();if(no||!s)return;push();TG=5;const f=+$('fs').value,o=document.createElement('canvas');o.width=W;o.height=H;const g=o.getContext('2d');g.font=`700 ${f}px Arial,sans-serif`;g.textBaseline='top';g.fillText(s,boxAt[0],boxAt[1]+f*.1);const d=g.getImageData(0,0,W,H).data,c=C(col[0]);for(let i=0;i<N;i++)if(d[i*4+3]>110)px[i]=c,tag[i]=5;ev.push({k:'text',s,f,c:col[0],x:boxAt[0]+g.measureText(s).width/2,y:boxAt[1]+f/2});changed()};
+$('fs').onchange=()=>{if(box){const f=+$('fs').value,r=$('st').clientWidth/W;box.style.fontSize=f*r+'px';box.style.height=f*1.2*r+'px';box.focus()}};
+/* pointer */
+let dr=null;
+const pos=e=>{const r=$('ov').getBoundingClientRect();return[Math.floor((e.clientX-r.left)/r.width*W),Math.floor((e.clientY-r.top)/r.height*H)]};
+const cl=(v,m)=>Math.max(0,Math.min(m-1,v));
+const O=$('ov');O.oncontextmenu=e=>e.preventDefault();
+O.onpointerdown=e=>{if(e.button>1||dr){if(e.button!=2||dr)return}
+ const [x,y]=pos(e),b=e.button==2?1:0,s=+$('sz').value;try{O.setPointerCapture(e.pointerId)}catch{}
+ if(box){endText();dr={k:'no'};return}
+ TG=TI[tool]||0;
+ if(tool=='sel'){if(sel&&x>=sel.x&&y>=sel.y&&x<=sel.x+sel.w&&y<=sel.y+sel.h){lift();dr={k:'mv',x,y,a:sel.x,b:sel.y}}else{if(sel){drop();changed()}dr={k:'sel',x,y}}return render()}
+ if(tool=='pick'){setCol(b,hex(at(cl(x,W),cl(y,H))));S.picked=true;dr={k:'no'};return tell('Rang olindi. „Rang '+(b+1)+'“ ga qara: u oʻzgardi. Endi „Rang quyish“ni tanla.')}
+ if(tool=='text'){dr={k:'tx',x,y};return}
+ if(tool=='zoom'){const w=$('ws'),z=!b&&!$('st').classList.contains('z');$('st').classList.toggle('z',z);if(z){w.scrollLeft=x/W*w.scrollWidth-w.clientWidth/2;w.scrollTop=y/H*w.scrollHeight-w.clientHeight/2}dr={k:'no'};return}
+ push();const c=C(col[b]);
+ if(tool=='fill'){flood(x,y,c);ev.push({k:'fill',c:col[b]});dr={k:'no'};return changed()}
+ if(SH.includes(tool)){dr={k:'sh',x,y,c,s,base:undo.at(-1)};return}
+ dr={k:'dw',x,y,c:tool=='era'?C(col[1]):c,s:tool=='era'?Math.max(8,s*2):s,sq:tool=='era'};stamp(x,y,dr.s,dr.c,dr.sq);render()};
+O.onpointermove=e=>{const [x,y]=pos(e);$('xy').textContent=cl(x,W)+', '+cl(y,H)+' px';if(!dr)return;
+ if(dr.k=='dw'){line(dr.x,dr.y,x,y,dr.s,dr.c,dr.sq);dr.x=x;dr.y=y;render()}
+ if(dr.k=='sel'){const a=cl(Math.min(x,dr.x),W),b=cl(Math.min(y,dr.y),H),q=cl(Math.max(x,dr.x),W),w=cl(Math.max(y,dr.y),H);sel={x:a,y:b,w:q-a,h:w-b};render()}
+ if(dr.k=='mv'){sel.x=dr.a+x-dr.x;sel.y=dr.b+y-dr.y;render()}
+ if(dr.k=='sh'){let X=x,Y=y,w=X-dr.x,h=Y-dr.y;if(e.shiftKey||shiftOn){const m=Math.max(Math.abs(w),Math.abs(h));if(tool=='line'){const t=Math.round(Math.atan2(h,w)/(Math.PI/4))*Math.PI/4,r=Math.hypot(w,h);X=Math.round(dr.x+r*Math.cos(t));Y=Math.round(dr.y+r*Math.sin(t))}else{X=dr.x+(w<0?-m:m);Y=dr.y+(h<0?-m:m)}}
+  load(dr.base);TG=6;dr.X=X;dr.Y=Y;const f=tool!='line';shp(tool,f?Math.min(dr.x,X):dr.x,f?Math.min(dr.y,Y):dr.y,f?Math.max(dr.x,X):X,f?Math.max(dr.y,Y):Y,dr.s,dr.c);render()}};
+O.onpointerup=O.onpointercancel=e=>{const d=dr;dr=null;if(!d)return;
+ if(d.k=='tx')return openText(cl(d.x,W),cl(d.y,H));
+ if(d.k=='sel'){if(!sel||sel.w<4||sel.h<4)sel=null;return changed()}
+ if(d.k=='mv')return changed();
+ if(d.k=='sh'){if(d.X==null||Math.hypot(d.X-d.x,d.Y-d.y)<6){load(undo.pop());tell('Shakl chizish uchun tugmani bosib turib, sichqonchani tort.');return render()}ev.push({k:tool,x:Math.min(d.x,d.X),y:Math.min(d.y,d.Y),X:Math.max(d.x,d.X),Y:Math.max(d.y,d.Y)});return changed()}
+ if(d.k=='dw'){ev.push({k:tool,s:d.s});changed()}};
+addEventListener('keydown',e=>{if($('game').hidden||$('dlg').open)return;const k=e.code,m=e.ctrlKey||e.metaKey;
+ const f=m?{KeyZ:doUndo,KeyY:doRedo,KeyC:copy,KeyX:cut,KeyV:paste,KeyS:save,KeyA:()=>{setTool('sel');drop();sel={x:0,y:0,w:W-1,h:H-1};render()}}[k]:k=='Delete'&&!box?del:k=='Escape'?()=>{if(sel){drop();changed()}$('mn').hidden=true}:0;
+ if(f){e.preventDefault();if(!dr)f()}});
+$('un').onclick=doUndo;$('rd').onclick=doRedo;$('qs').onclick=()=>save();
+/* ---- file ---- */
+const title=()=>$('fn').textContent=(dirty&&fname?'*':'')+(fname||'Nomsiz')+' - Paint';
+function save(){endText();if(sel){drop();changed()}if(!fname)return saveAs('png');dirty=false;S.resaved=S.savedAs&&S.edited;title();tell('„'+fname+'“ yangidan saqlandi.');changed()}
+function saveAs(x){endText();S.dlg=true;changed();show(`<h2>Boshqa nom bilan saqlash</h2><p>Papka: <b>Rasmlar</b></p><label class="sv" for="sn">Fayl nomi<input id="sn" value="Nomsiz" maxlength="30"></label><label class="sv" for="sx">Fayl turi<select id="sx"><option value="png">PNG: rasm sifati saqlanadi</option><option value="jpg">JPEG: hajmi kichik, surat uchun qulay</option></select></label><p id="se" style="color:#b3122f;font-weight:800" aria-live="polite"></p><div class="rw"><button class="btn go" id="sk">Saqlash</button><button class="btn" id="sc">Bekor qilish</button></div><p>Bu mashq oynasi: fayl kompyuterga yozilmaydi.</p>`);
+ $('sx').value=x;$('sn').select();$('sc').onclick=()=>$('dlg').close();$('sn').onkeydown=e=>{if(e.key=='Enter')$('sk').click()};
+ $('sk').onclick=()=>{const v=$('sn').value.trim();if(!v||/^nomsiz$/i.test(v))return $('se').textContent='Faylga oʻz nomini ber. „Nomsiz“ rasmni keyin topish qiyin boʻladi.';if(/[\\/:*?"<>|]/.test(v))return $('se').textContent='Fayl nomida \\ / : * ? " < > | belgilari boʻlmaydi.';fname=v.replace(/\.(png|jpe?g)$/i,'')+'.'+$('sx').value;S.savedAs=true;S.ext=$('sx').value;S.edited=false;S.evAt=ev.length;dirty=false;title();$('dlg').close();changed()}}
+$('file').onclick=()=>{const m=$('mn');m.hidden=!m.hidden;if(!m.hidden){S.menu=true;changed()}$('file').classList.remove('glow')};
+$('mn').onclick=e=>{const m=e.target.dataset.m;if(!m)return;$('mn').hidden=true;m=='new'?open(cur):m=='save'?save():saveAs(m)};
+addEventListener('pointerdown',e=>{if(!e.target.closest('.fm'))$('mn').hidden=true});
+/* ---- pictures ---- */
+const c_={r:'#ED1C24',o:'#FF7F27',y:'#FFF200',g:'#22B14C',b:'#B97A57',l:'#B5E61D'};
+const SEED=[['Quyoshni','y','sariq',540,80],['Tomni','r','qizil',310,140],['Devorni','o','toʻq sariq',240,220],['Daraxt bargini','g','yashil',100,200],['Eshikni','b','jigarrang',310,300],['Yerni','l','och yashil',500,365]];
+const house=f=>{shp('line',0,330,W,330);shp('rect',200,180,420,330);shp('tri',176,80,444,180);shp('rect',285,250,335,330);shp('ell',500,40,580,120);shp('rect',92,258,112,330);shp('ell',40,130,164,262);flood(102,290,C(c_.b));if(f)for(const s of SEED)flood(s[3],s[4],C(c_[s[1]]))};
+const disc=(x,y,r,c)=>{for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++)if(i*i+j*j<=r*r)set(x+i,y+j,c)};
+const blob=(x0,y0,R=56)=>{const v=view();let n=0,a=0,b=0;for(let y=Math.max(0,y0-R);y<Math.min(H,y0+R);y++)for(let x=Math.max(0,x0-R);x<Math.min(W,x0+R);x++)if(v[y*W+x]!=WH)n++,a+=x,b+=y;return{n,d:n?Math.hypot(a/n-x0,b/n-y0):999}};
+const gl=(g,p,c)=>{g.beginPath();p.forEach((q,i)=>g[i?'lineTo':'moveTo'](...q));c&&g.closePath();g.stroke()};
+const near=(x,y,t)=>{x|=0;y|=0;for(let j=-12;j<=12;j+=1)for(let i=-12;i<=12;i+=1){const a=x+i,b=y+j;if(a>=0&&b>=0&&a<W&&b<H&&tag[b*W+a]==t&&px[b*W+a]!=WH)return true}return false};
+const cover=(p,t)=>{let n=0,k=0;for(let i=0;i<p.length-1;i++){const [a,b]=p[i],[c,d]=p[i+1],m=Math.ceil(Math.hypot(c-a,d-b)/8);for(let j=0;j<=m;j++){n++;near(a+(c-a)*j/m,b+(d-b)*j/m,t)&&k++}}return k/n};
+const MT=[[40,260],[150,90],[240,220],[350,70],[450,220],[530,130],[600,260]],WV=Array.from({length:57},(_,i)=>[40+i*10,335+18*Math.sin(i/4)]);
+const GH=[['rect',200,180,420,340],['tri',170,80,450,180],['line',40,340,600,340],['rect',280,230,340,290],['ell',500,35,590,125]];
+const hit=(g,sq)=>ev.some(e=>e.k==g[0]&&['x','y','X','Y'].every((k,i)=>Math.abs(e[k]-g[i+1])<=18)&&(!sq||Math.abs(e.X-e.x-e.Y+e.y)<=3));
+const BL=[[90,100,30],[545,110,34],[95,320,26],[320,165,13]],BC=C('#A349A4');
+let S={},L=null,cur=-1,base=null;
+/* ---- quiz ---- */
+const QZ=[
+['Yopiq shaklning ichini bir bosishda boʻyaydigan asbob qaysi?',['Rang quyish','Qalam','Matn','Belgilash'],'Rang quyish (Fill) yopiq sohani bir bosishda toʻldiradi.'],
+['Doiraga rang quyganda boʻyoq butun varaqqa yoyilib ketdi. Sababi nima?',['Doira chizigʻida teshik bor','Rang notoʻgʻri tanlangan','Doira juda kichik','Rasm saqlanmagan'],'Boʻyoq ochiq joydan oqib chiqadi. Ctrl + Z bos, teshikni qalam bilan yop va qaytadan quy.'],
+['Aniq aylana chizish uchun qaysi tugmani bosib turish kerak?',['Shift','Ctrl','Enter','Delete'],'Oval asbobi va Shift aniq aylana beradi. Toʻrtburchak va Shift esa kvadrat beradi.'],
+['Oxirgi amalni bekor qilish uchun nimani bosasan?',['Ctrl + Z','Ctrl + S','Ctrl + C','Ctrl + V'],'Ctrl + Z bir qadam orqaga qaytaradi.'],
+['Oʻchirgʻich aslida nima qiladi?',['Yurgan joyini Rang 2 bilan boʻyaydi','Faylni oʻchiradi','Yurgan joyini Rang 1 bilan boʻyaydi','Rasmni kichraytiradi'],'Shu sababli oʻchirishdan oldin Rang 2 oq ekanini tekshir.'],
+['Rasmdagi rangning aynan oʻzini olish uchun qaysi asbob kerak?',['Tomizgʻich','Lupa','Moʻyqalam','Oʻchirgʻich'],'Tomizgʻich bosilgan nuqta rangini Rang 1 ga oladi.'],
+['Bitta gulni ikkita qilish tartibi qaysi?',['Belgilash, Ctrl + C, Ctrl + V','Ctrl + V, Belgilash, Ctrl + Z','Rang quyish, Ctrl + S','Ctrl + C, Ctrl + Z, Matn'],'Avval belgilaymiz, keyin nusxa olamiz, soʻng qoʻyamiz.'],
+['Lupa bilan bosganda nima boʻladi?',['Rasm ekranda yaqin koʻrinadi','Rasmning oʻzi kattalashadi','Rasm oʻchadi','Rasm saqlanadi'],'Lupa faqat koʻrinishni yaqinlashtiradi, rasm oʻlchami oʻzgarmaydi.'],
+['Rasmni birinchi marta saqlashda nima qilish kerak?',['Nom berish va fayl turini tanlash','Faqat oynani yopish','Kompyuterni oʻchirish','Ctrl + Z bosish'],'Maʼnoli nom berilsa, faylni keyin topish oson.'],
+['Sichqonchaning oʻng tugmasi bilan chizsang, chiziq qaysi rangda chiqadi?',['Rang 2','Rang 1','Har doim qora','Rangsiz'],'Chap tugma Rang 1 bilan, oʻng tugma Rang 2 bilan chizadi.']];
+const QC=()=>{const q=S.q[0],n=S.done;$('card').innerHTML=`<p><b>${n+1}-savol, jami ${QZ.length} ta</b></p><h3>${q[0]}</h3><div class="op">${shuf(q[1]).map(o=>`<button>${o}</button>`).join('')}</div><p id="qe" aria-live="polite"></p>`;
+ $('card').querySelector('.op').onclick=e=>{const b=e.target.closest('button');if(!b||S.lock)return;S.lock=true;const ok=b.textContent==q[1][0];for(const z of $('card').querySelectorAll('.op button')){if(z.textContent==q[1][0])z.className='y'}if(!ok)b.className='n';beep(ok);S.q.shift();if(ok)S.done++;else{S.q.push(q);S.wrong.add(q[0])}
+ $('qe').innerHTML=(ok?'<b>Toʻgʻri.</b> ':'<b>Hali emas.</b> ')+q[2]+(ok?'':' Bu savol yana keladi.')+'<br><button class="btn go sm" id="qn" style="margin-top:8px">Davom etish</button>';$('qn').focus();$('qn').scrollIntoView({block:'nearest'});$('qn').onclick=()=>{S.lock=false;if(S.q.length)QC();changed()};list()}};
+/* ---- levels: n name, s say, w how, t tasks[text,hint,buttons], c check ---- */
+const LV=[
+{n:'Asboblarni top',s:'Salom! Men Qalamjonman. Avval asboblar bilan tanishamiz.',w:['Sichqonchani tugma ustida ushlab tursang, asbob nomi chiqadi.','Ekranda inglizcha nomi ham bor: haqiqiy Paintda u shunday yozilgan boʻlishi mumkin.'],
+ t:[[()=>`Har bir asbobni bosib, vazifasini oʻqi (${S.a?.size||0}/8)`,'Yashil nuqtasi yoʻq asboblarni bos.',[]],[()=>`Topishmoqlarni yech (${S.done||0}/8)`,'Toʻgʻri asbob miltillayapti.',[]]],
+ init(){S.a=new Set;S.done=0;S.q=shuf(BT);$('card').hidden=false;$('card').innerHTML='<h3>Yuqoridagi 8 ta asbobni birma-bir bos</h3><p>Har biri nima qilishini shu yerda koʻrsataman.</p>'},
+ ask(){$('card').innerHTML=`<p><b>Qaysi asbob kerak? Yuqoridan bos.</b></p><h3>„${T[S.q[0]][4]}“</h3><p id="qe" aria-live="polite">${S.msg||''}</p>`},
+ onTool(k){if(!BT.includes(k))return;const b=$('t-'+k);if(S.a.size<8){S.a.add(k);b.classList.add('seen');$('card').innerHTML=ic(T[k][3])+`<h3>${T[k][0]} (${T[k][1]})</h3><p>${T[k][2]}</p>`+(S.a.size==8?'<button class="btn go" id="rq">Topishmoqlarga oʻtish</button>':'');if(S.a.size==8){BT.forEach(x=>$('t-'+x).classList.remove('seen'));$('rq').onclick=()=>L.ask();S.asked=true}return changed()}
+  if(!S.q.length)return;const q=S.q.shift();if(k==q){S.done++;S.msg='<b>Toʻgʻri!</b> Bu '+T[k][0]+' edi. Keyingisi:';beep(1)}else{S.q.push(q);S.msg=`Sen „${T[k][0]}“ni bosding. ${T[k][2]} Bu topishmoq keyinroq yana keladi.`;beep(0);S.bad=(S.bad||0)+1}if(S.q.length)L.ask();changed()},
+ hb:()=>S.a.size<8?BT.filter(k=>!S.a.has(k)).map(k=>'t-'+k):['t-'+S.q[0]],
+ c:()=>[S.a.size==8,S.done==8],z:()=>3-(S.bad>0)-(S.bad>3),sum:'Sen 8 ta asbobning vazifasini bilasan.',real:'Paintni och va shu 8 ta asbobni topib koʻrsat.'},
+{n:'Qalam va moʻyqalam',s:'Punktir chiziqlar ustidan yurib, togʻ va daryo chiz.',w:['Chap tugmani bosib turib chiz, qoʻyib yuborsang toʻxtaydi.','Xato ketsa, Ctrl + Z bos.'],
+ t:[['Qalam bilan togʻ chizigʻini chiz','Qalamni tanla. Chap tugmani qoʻyib yubormay, punktir ustidan yur. Boʻlib-boʻlib chizsang ham boʻladi.',['t-pen']],['Moʻyqalamni ol, oʻlchamini kamida 8 px qil va daryoni chiz','Moʻyqalamni bos, „Oʻlcham“dan 8 px yoki kattasini tanla, rangni koʻk qilsang chiroyli boʻladi.',['t-brush','sz']]],
+ init(){},guide(g){gl(g,MT);g.strokeStyle='#e8294b';gl(g,WV)},
+ c:()=>[cover(MT,1)>.92,cover(WV,2)>.92&&ev.some(e=>e.k=='brush'&&e.s>=8)],sum:'Qalam ingichka, moʻyqalam yoʻgʻon chiziq chizadi. Qalinlikni „Oʻlcham“ belgilaydi.',real:'Togʻ va daryoni Paintda punktirsiz chiz.'},
+{n:'Rang quyish',s:'Uyni boʻyaymiz. Avval rangni, keyin „Rang quyish“ni tanla.',w:['Rang 1 bosilgan holda palitradan rang tanla.','„Rang quyish“ni tanlab, shakl ichiga bir marta bos.'],
+ t:SEED.map(s=>[`${s[0]} ${s[2]} qil <i style="background:${c_[s[1]]}"></i>`,`Palitradan ${s[2]} rangni tanla, keyin „Rang quyish“ bilan shu joyning ichiga bos. Chiziqning oʻziga bosma.`,['t-fill',c_[s[1]]]]),
+ init(){house()},c:()=>SEED.map(s=>at(s[3],s[4])==C(c_[s[1]])),sum:'Rang quyish yopiq sohani bir bosishda toʻldiradi.',real:'Paintda uy chizib, 5 xil rangga boʻya.'},
+{n:'Boʻyoq nega oqdi?',s:'Bu sharda bir sir bor. Uni topa olasanmi?',w:['Ctrl + Z oxirgi amalni bekor qiladi.','Qalin chiziq teshikni yaxshi yopadi.'],
+ t:[['Qizil rangni tanlab, shar ichiga quy. Nima boʻldi?','Palitradan qizilni, keyin „Rang quyish“ni tanla va shar ichiga bos.',['#ED1C24','t-fill']],['Boʻyoq hamma yoqqa oqdi! Ctrl + Z bilan qaytar','Ctrl ni bosib turib, Z ni bos. Yoki oyna tepasidagi orqaga qaytish belgisini bos.',['un']],['Shar chizigʻidagi teshikni qalam bilan yop','Teshik sharning oʻng tomonida. Qalam bilan chiziqning ikki uchini tutashtir.',['t-pen']],['Endi sharga yana rang quy','Rang quyishni tanlab, shar ichiga bos. Yana oqsa, Ctrl + Z bosib teshikni yaxshiroq yop.',['t-fill']]],
+ init(){poly(arc(220,30,420,270,.13,Math.PI*2-.13),3,BK,true);shp('line',285,264,300,320);shp('line',355,264,340,320);shp('rect',295,320,345,360);flood(320,340,C(c_.b));S.f=[0,0,0]},
+ c(){const o=at(20,20),i=at(320,150),f=S.f;if(!f[0]&&o!=WH)f[0]=1;if(f[0]&&!f[1]&&o==WH)f[1]=1;let cls=false;region(320,150);cls=!mark[20*W+20];if(cls&&o==WH&&(f[1]||i!=WH))f[2]=1;const fin=cls&&o==WH&&i!=WH&&i!=BK&&region(320,150)>14000;if(fin)S.f=[1,1,1];return[...S.f,fin]},sum:'Boʻyoq faqat yopiq shaklda qoladi. Oqib ketsa: Ctrl + Z, teshikni yop, qaytadan quy.',real:'Ataylab ochiq doira chiz, rang quy, keyin xatoni tuzat.'},
+{n:'Shakllar',s:'Punktir boʻylab shakllardan uy yasaymiz.',w:['Shaklni tanla, bir burchakdan qarama-qarshi burchakka tort.','Shift bosib turilsa: kvadrat va aniq aylana.','Notoʻgʻri chiqsa, Ctrl + Z.'],
+ t:[['Toʻrtburchak bilan devorni chiz','„Toʻrtburchak“ni tanla. Punktirning chap yuqori burchagidan oʻng pastki burchagiga tort.',['t-rect']],['Uchburchak bilan tomni chiz','„Uchburchak“ni tanla. Tomning chap tomonidan, uchi balandligidan boshlab oʻng pastga tort.',['t-tri']],['Toʻgʻri chiziq bilan yerni chiz','„Toʻgʻri chiziq“ni tanla va pastdagi punktirning bir uchidan ikkinchi uchigacha tort.',['t-line']],['Shift bosib turib kvadrat deraza chiz','„Toʻrtburchak“ni tanla, Shift ni bosib turib tort. Klaviatura boʻlmasa, Shift tugmachasini yoq.',['t-rect','shf']],['Shift bosib turib aylana quyosh chiz','„Oval“ni tanla, Shift ni bosib turib tort. Avval sichqonchani, keyin Shift ni qoʻyib yubor.',['t-ell','shf']]],
+ init(){},guide(g){GH.forEach((h,i)=>{if(!L.ok?.[i]){gl(g,pts(...h),h[0]!='line');if(h[0]=='tri'||h[0]=='ell'){g.save();g.strokeStyle='#1769c955';g.setLineDash([3,5]);g.strokeRect(h[1],h[2],h[3]-h[1],h[4]-h[2]);g.restore()}}})},
+ c:()=>GH.map((g,i)=>hit(g,i>2)),sum:'Shakllar tortib chiziladi. Shift aniq kvadrat va aylana beradi.',real:'Faqat shakllardan robot yasa: kamida 8 ta shakl.'},
+{n:'Oʻchirgʻich',s:'Mushuk rasmiga siyoh tomdi. Uni ehtiyot boʻlib tozala.',w:['Oʻchirgʻich Rang 2 bilan boʻyaydi: Rang 2 oq boʻlsin.','Mayda joyda oʻlchamni kichik qil yoki Lupadan foydalan.'],
+ t:[['Chap yuqoridagi dogʻni oʻchir'],['Oʻng yuqoridagi dogʻni oʻchir'],['Chap pastdagi dogʻni oʻchir'],['Peshonadagi kichik dogʻni oʻchir']].map((t,i)=>[t[0],i<3?'Oʻchirgʻichni tanla, oʻlchamni 16 px qil va dogʻ ustidan bosib yur.':'Oʻlchamni 4 px qil. Mushuk chiziqlariga tegib ketsang, Ctrl + Z.',['t-era','sz']]).concat([['Mushuk butun qolsin','Mushuk chiziqlari oʻchib ketgan. Ctrl + Z bilan qaytar.',['un']]]),
+ init(){shp('ell',200,110,440,330);shp('tri',205,50,275,140);shp('tri',365,50,435,140);disc(270,205,10,BK);disc(370,205,10,BK);shp('tri',308,240,332,252);poly([[320,252],[300,272],[285,264]],3,BK,true);poly([[320,252],[340,272],[355,264]],3,BK,true);for(const d of[-1,1])for(const y of[235,255,275])line(320+d*70,250,320+d*165,y,3,BK);base=px.slice();for(const [x,y,r] of BL){disc(x,y,r,BC);disc(x+r*.8|0,y+r*.6|0,r*.4|0,BC)}S.m=BL.map(([x,y,r])=>{const l=[];for(let i=0;i<N;i++)if(px[i]==BC&&Math.hypot(i%W-x,(i/W|0)-y)<r*2)l.push(i);return l})},
+ c(){const r=S.m.map(l=>l.filter(i=>px[i]!=WH).length/l.length<.06);let n=0,d=0;for(let i=0;i<N;i++)if(base[i]!=WH){n++;if(px[i]!=base[i])d++}const ok=d/n<.03;if(!ok)tell('Voy, mushukning chiziqlari ham oʻchib ketdi. Ctrl + Z bos!');return[...r,ok]},sum:'Oʻchirgʻich oʻlchamini ishga qarab tanla, xatoni Ctrl + Z bilan qaytar.',real:'Rang 2 ni sariq qilib oʻchirgʻichni sinab koʻr. Nima boʻldi?'},
+{n:'Tomizgʻich',s:'Kapalakning oʻng qanoti ham xuddi chap qanotdek boʻlsin.',w:['Bu ranglar palitrada yoʻq, ularni rasmdan olamiz.','Tomizgʻich bilan rangni ol, keyin Rang quyish bilan boʻya.'],
+ t:[['Yuqori katta qanotni boʻya'],['Pastki qanotni boʻya'],['Qanot ichidagi dogʻni boʻya']].map(t=>[t[0],'Tomizgʻichni tanlab, chap qanotning shu qismiga bos. Keyin „Rang quyish“ bilan oʻng qanotning xuddi shu qismiga bos.',['t-pick','t-fill']]),
+ init(){for(const f of[x=>x,x=>W-x]){const e=(a,b,c,d)=>shp('ell',Math.min(f(a),f(c)),b,Math.max(f(a),f(c)),d);e(130,60,300,200);e(160,200,300,330);e(180,100,240,150)}for(let y=70;y<320;y++){const r=15*Math.sqrt(Math.max(0,1-((y-195)/125)**2))|0;for(let x=-r;x<=r;x++)set(320+x,y,BK)}poly([[318,75],[290,30]],3,BK,true);poly([[322,75],[350,30]],3,BK,true);flood(270,130,C('#7A4FD0'));flood(230,265,C('#FF8A5C'));flood(210,125,C('#2FB8A6'))},
+ c:()=>[[270,130],[230,265],[210,125]].map(([x,y])=>at(x,y)!=WH&&at(x,y)==at(W-x,y)),sum:'Tomizgʻich rasmdagi rangning aynan oʻzini beradi.',real:'Paintda suratni och va undan 3 ta rang olib gul chiz.'},
+{n:'Belgilash va nusxalash',s:'Koptokni joyiga sur, guldan esa ikkita nusxa yasa.',w:['„Belgilash“ bilan narsa atrofiga ramka tort.','Ramka ichidan ushlab sursang, u koʻchadi.','Ctrl + C nusxa oladi, Ctrl + V qoʻyadi.'],latch:1,
+ t:[['Koptokni belgilab, oʻng yuqoridagi doiraga sur','„Belgilash“ni tanla. Koptok atrofiga ramka tort, keyin ramka ichidan ushlab oʻng tomondagi punktirga sur.',['t-sel']],['Gulni belgila, Ctrl + C, Ctrl + V bos va oʻrtaga qoʻy','Gul atrofiga ramka tort, Ctrl + C, keyin Ctrl + V bos. Nusxa chap yuqorida chiqadi, uni sur.',['t-sel','b-copy','b-paste']],['Yana Ctrl + V bosib, oʻngdagi joyga ham qoʻy','Nusxa hali xotirada. Faqat Ctrl + V bosib, yangi gulni sur.',['b-paste']]],
+ init(){disc(90,90,32,BK);disc(90,90,29,C(c_.r));line(62,90,118,90,4,WH);line(60,90,120,90,2,BK);for(let i=0;i<6;i++){const t=i*Math.PI/3,x=90+22*Math.cos(t)|0,y=290+22*Math.sin(t)|0;disc(x,y,15,BK)}for(let i=0;i<6;i++){const t=i*Math.PI/3;disc(90+22*Math.cos(t)|0,290+22*Math.sin(t)|0,12,C('#FFAEC9'))}disc(90,290,14,BK);disc(90,290,11,C(c_.y));S.b=blob(90,90).n;S.g=blob(90,290).n},
+ guide(g){g.beginPath();g.arc(540,90,36,0,7);g.stroke();for(const x of[315,540]){g.beginPath();g.arc(x,290,42,0,7);g.stroke()}},
+ c(){const f=(x,y,n)=>{const b=blob(x,y);return b.n>n*.85&&b.n<n*1.3&&b.d<16},g=blob(90,290).n>S.g*.85,p=ev.some(e=>e.k=='paste')||sel?.pasted,a=p&&g&&f(315,290,S.g),b=p&&g&&f(540,290,S.g);return[f(540,90,S.b)&&blob(90,90).n<S.b*.1,a,b]},sum:'Belgila, Ctrl + C, Ctrl + V: bitta rasmdan xohlagancha nusxa.',real:'Bitta daraxt chiz va nusxalab, oʻrmon yasa.'},
+{n:'Matn yozish',s:'Tabriknomaga yozuv qoʻshamiz.',w:['„Matn“ni tanlab, yozuv boshlanadigan joyga bos.','Yozib boʻlgach, boshqa joyga bos yoki Enter.','Tasdiqlangan matn rasmga aylanadi: xatoni Ctrl + Z bilan tuzat.'],
+ t:[['Yuqori ramkaga ismingni rangli qilib yoz','Palitradan qoradan boshqa rangni tanla. „Matn“ni bos, yuqori ramkaning chap tomoniga bosib ismingni yoz, keyin Enter.',['t-text','#3F48CC']],['Pastki ramkaga harf oʻlchami kamida 40 qilib „5-sinf“ deb yoz','„Matn“ tanlanganda chiqadigan „Harf“ roʻyxatidan 40 ni tanla, keyin pastki ramkaning chapiga bos.',['t-text','fs']]],
+ init(){shp('rect',20,20,620,380,6,C(c_.r));shp('rect',34,34,606,366,2,C('#FFC90E'));for(const [x,y]of[[70,70],[570,70],[70,330],[570,330]]){shp('star',x-24,y-24,x+24,y+24,2,C('#FFC90E'));flood(x,y,C('#FFC90E'))}},
+ guide(g){g.strokeRect(120,100,400,90);g.strokeRect(120,230,400,90)},c(){const i=(e,y)=>e.k=='text'&&e.x>110&&e.x<530&&e.y>y&&e.y<y+90;return[ev.some(e=>i(e,100)&&e.s.length>2&&e.c!='#000000'&&e.c!='#FFFFFF'),ev.some(e=>i(e,230)&&/5\s*-?\s*sinf/i.test(e.s)&&e.f>=40)]},sum:'Matnning rangi Rang 1 dan, kattaligi harf oʻlchamidan olinadi.',real:'Onangga yoki doʻstingga Paintda tabriknoma tayyorla.'},
+{n:'Faylni saqlash',s:'Rasm tayyor. Uni saqlamasak, oyna yopilganda yoʻqoladi!',w:['Birinchi marta: Fayl, „Boshqa nom bilan saqlash“.','Keyingi safar: Ctrl + S yetarli.'],
+ t:[['„Fayl“ menyusini och','Oynaning chap yuqorisidagi koʻk „Fayl“ tugmasini bos.',['file']],['„Boshqa nom bilan saqlash: PNG“ ni tanla','Fayl menyusini ochib, PNG qatorini bos.',['file']],['Faylga nom ber va PNG turida saqla','Nomsiz oʻrniga, masalan, „Mening uyim“ deb yoz. Fayl turi PNG boʻlsin. „Saqlash“ni bos.',['file']],['Rasmga biror narsa qoʻshib, Ctrl + S bilan qayta saqla','Masalan, qalam bilan qush chiz. Keyin Ctrl ni bosib turib S ni bos. Bu safar nom soʻralmaydi.',['t-pen','qs']]],
+ init(){house(1)},c:()=>[!!S.menu||!!S.dlg,!!S.dlg,!!S.savedAs&&S.ext=='png',!!S.resaved],sum:'Yangi rasmga nom beramiz, oʻzgartirgach Ctrl + S bosamiz.',real:'Rasmingni „Ism_sinf“ nomi bilan saqla va papkadan topib och.'},
+{n:'Sinov',s:'10 ta savol. Xato qilsang, savol tushuntirish bilan yana qaytadi.',w:[],
+ t:[[()=>`Savollarga javob ber (${S.done||0}/10)`,'Shoshilma, har bir variantni asboblar bilan solishtir. Asbob ustiga sichqonchani olib borsang, nomi chiqadi.',[]]],
+ init(){S.q=shuf(QZ);S.done=0;S.wrong=new Set;$('card').hidden=false;QC()},c:()=>[S.done==10&&!S.lock],z:()=>S.wrong.size<2?3:S.wrong.size<4?2:1,sum:'Paintning barcha asosiy qoidalarini bilasan.',real:'Doʻstingga bitta savol ber va javobini tushuntir.'},
+{n:'Mening rasmim',s:'Endi oʻzing rassomsan! Istagan rasmingni chiz: uy, robot, raketa yoki bogʻ.',w:['Vazifalarni istagan tartibda bajar.','Oldin shakllar, keyin rang, oxirida matn qulay.'],
+ t:[[()=>`Kamida 5 ta shakl chiz (${Math.min(5,ev.filter(e=>SH.includes(e.k)).length)}/5)`,'Shakllar boʻlimidan istaganingni tanla.',['t-rect','t-ell','t-tri']],[()=>`Kamida 4 xil rang quy (${Math.min(4,new Set(ev.filter(e=>e.k=='fill').map(e=>e.c)).size)}/4)`,'Har safar yangi rang tanlab, yopiq shakl ichiga quy.',['t-fill']],['Biror narsadan nusxa olib qoʻy','Belgila, Ctrl + C, Ctrl + V, joyiga sur va boshqa yerga bos.',['t-sel','b-copy','b-paste']],['Rasmga ismingni yoz','„Matn“ asbobi bilan burchakka yoz.',['t-text']],['Rasmni nom berib saqla','Fayl menyusi yoki Ctrl + S.',['file','qs']]],
+ init(){},c:()=>[ev.filter(e=>SH.includes(e.k)).length>4,new Set(ev.filter(e=>e.k=='fill').map(e=>e.c)).size>3,ev.some(e=>e.k=='paste'),ev.some(e=>e.k=='text'&&e.s.length>1),!!S.savedAs],sum:'Sen barcha asboblarni bitta rasmda ishlatding.',real:'Shu rasmni haqiqiy Paintda takrorlab, oʻqituvchingga koʻrsat.'}];
+/* ---- progress ---- */
+let P={n:'',s:[],open:false};try{const q=JSON.parse(localStorage.getItem('paint-ustasi'));if(q&&Array.isArray(q.s))P=q}catch{}
+const keep=()=>{try{localStorage.setItem('paint-ustasi',JSON.stringify(P))}catch{}};
+const stars=n=>[1,2,3].map(i=>`<svg class="star ${i<=n?'on':''}" viewBox="0 0 24 24"><path d="M12 2l3 7h7l-6 5 3 8-7-5-7 5 3-8-6-5h7z"/></svg>`).join('');
+const nextL=()=>{const i=LV.findIndex((_,i)=>!P.s[i]);return i<0?LV.length:i};
+const home=()=>{if(box)endText(true);$('game').hidden=true;$('home').hidden=false;L=null;const x=nextL();$('nm').value=P.n||'';
+ for(const g of document.querySelectorAll('#scene [data-k]')){const on=P.s[g.dataset.k-1];if(g.classList.contains('bw'))g.style.display=on?'':'none';else g.classList.toggle('off',!on)}
+ $('lv').innerHTML=LV.map((l,i)=>`<button data-l="${i}" ${i>x&&!P.open&&!P.s[i]?'disabled':''} class="${i==x?'now':''}"><b>${i+1}</b>${l.n}<small>${P.s[i]?stars(P.s[i]):i==x?'Shu yerdasan':i>x&&!P.open?'Yopiq':'Ochiq'}</small></button>`).join('');
+ $('play').textContent=x==0?'Boshlash':x<12?'Davom etish':'Yana chizish';$('cert').hidden=x<12;
+ $('sub').textContent=x==0?'Shahar rangini yoʻqotdi. Har bir bosqichni oʻtsang, uning bir qismi boʻyaladi.':x<12?`Shaharning 12 qismidan ${P.s.filter(Boolean).length} tasi boʻyaldi.`:'Shahar toʻliq boʻyaldi. Sen Paint ustasisan!';scrollTo(0,0)};
+const lit=a=>{for(const b of document.querySelectorAll('.glow'))b.classList.remove('glow');for(const k of a){const b=k[0]=='#'?document.querySelector(`[data-c="${k}"]`):$(k);b&&b.classList.add('glow')}};
+const list=()=>{const ok=L.ok,c=ok.indexOf(false);$('tasks').innerHTML=L.t.map((t,i)=>`<li class="${ok[i]?'ok':i==c?'cur':''}">${'<span>'+(typeof t[0]=='function'?t[0]():t[0])+'</span>'}</li>`).join('')};
+function changed(){if(!L)return;if(S.savedAs&&ev.length!=S.evAt)S.edited=true;title();const old=L.ok;let r=L.c().map(Boolean);if(L.latch)r=r.map((v,i)=>v||old[i]);L.ok=r;render();list();
+ if(r.some((v,i)=>v&&!old[i])){$('hint').hidden=true;lit([]);const c=r.indexOf(false);if(!L.won&&c>=0&&cur!=0&&cur!=10){tell('Barakalla! Endi keyingi vazifa.')}if(!r.every(Boolean))beep(1)}
+ if(r.every(Boolean)&&!L.won){L.won=true;const s=L.z?L.z():3-(S.h>0)-(S.h>2);P.s[cur]=Math.max(P.s[cur]||0,s);keep();beep(2);lit([]);setTimeout(()=>{if(L&&L.won)win(s)},500)}}
+function open(i){if(box)endText(true);cur=i;L=LV[i];S={h:0};L.ok=L.t.map(()=>false);L.won=false;px.fill(WH);tag.fill(0);TG=0;ev=[];undo=[];redo=[];sel=null;clip=null;dr=null;fname='';dirty=false;
+ $('home').hidden=true;$('game').hidden=false;$('card').hidden=true;$('mn').hidden=true;$('hint').hidden=true;$('st').classList.remove('z');document.querySelectorAll('.seen').forEach(b=>b.classList.remove('seen'));lit([]);
+ setCol(0,'#000000');setCol(1,'#FFFFFF');setSlot(0);shiftOn=false;$('shf').setAttribute('aria-pressed',false);$('sz').value='4';$('fs').value=innerWidth<600?'40':'28';setTool('pen');$('game').classList.toggle('qz',i==10);$('kb').classList.toggle('on',[1,3,4,5,7,8,9,11].includes(i));
+ $('lt').textContent=`${i+1}-bosqich. ${L.n}`;tell(L.s);$('how').innerHTML=L.w.map(x=>`<li>${x}</li>`).join('');$('how').hidden=!L.w.length;L.init();$('ws').classList.toggle('cd',!$('card').hidden);L.ok=L.c().map(Boolean);title();render();list();scrollTo(0,0)}
+$('hb').onclick=()=>{const i=L.ok.indexOf(false);if(i<0)return;if(cur!=10)S.h++;if(cur==0&&S.a.size==8)S.bad=(S.bad||0)+1;const t=L.t[i];$('hint').textContent=t[1];$('hint').hidden=false;lit(L.hb?L.hb():t[2])};
+/* ---- dialogs ---- */
+const show=h=>{$('db').innerHTML=h;if(!$('dlg').open)$('dlg').showModal()};
+const win=s=>{const l=cur==11;show(`<h2>${s==3?'Ajoyib!':'Barakalla!'}</h2><div class="rw big" aria-label="${s} yulduz">${stars(s)}</div><p>${L.sum}</p><p class="box"><b>Haqiqiy Paintda sinab koʻr:</b> ${L.real}</p><div class="rw">${l?'<button class="btn go" id="wc">Sertifikatni olish</button>':'<button class="btn go" id="wn">Keyingi bosqich</button>'}<button class="btn" id="wh">Shaharni koʻrish</button>${s<3?'<button class="btn" id="wr">3 yulduz uchun qayta</button>':''}${l?'<button class="btn" id="wk">Rasmni davom ettirish</button>':''}</div>`);
+ const g=(i,f)=>$(i)&&($(i).onclick=()=>{$('dlg').close();f()});g('wn',()=>open(cur+1));g('wh',home);g('wr',()=>open(cur));g('wk',()=>{});g('wc',()=>nextL()<12?home():cert());($('wn')||$('wc')).focus()};
+const cert=()=>{const t=P.s.reduce((a,b)=>a+(b||0),0),d=new Date();show(`<div class="ct"><h2>Sertifikat</h2><p>Paint dasturining 12 bosqichini yakunlagan</p><b>${esc(P.n||'Paint ustasi')}</b><p>Toʻplangan yulduzlar: <strong>${t} / 36</strong></p><p>${String(d.getDate()).padStart(2,0)}.${String(d.getMonth()+1).padStart(2,0)}.${d.getFullYear()}</p></div><p>Ekranni oʻqituvchingga koʻrsat.</p><div class="rw"><button class="btn go" id="cc">Yopish</button></div>`);$('cc').onclick=()=>{$('dlg').close();home()}};
+$('cert').onclick=cert;
+$('tch').onclick=()=>{show(`<h2>Oʻqituvchi uchun</h2><p><b>1-dars:</b> 1–5-bosqichlar (asboblar, qalam, rang quyish, shakllar).</p><p><b>2-dars:</b> 6–10-bosqichlar (oʻchirgʻich, tomizgʻich, nusxalash, matn, saqlash).</p><p><b>3-dars:</b> sinov va ijodiy ish. Baholashda yulduzlar soni va ijodiy rasmga qarang.</p><p class="box">Har bosqichdan soʻng „Haqiqiy Paintda sinab koʻr“ topshirigʻi chiqadi. Oʻquvchi uni shu zahoti Paintda bajarsa, koʻnikma mustahkamlanadi.</p><p>3 yulduz yordamsiz, 2 yulduz 1–2 marta, 1 yulduz koʻproq yordam bilan oʻtilganini bildiradi. 1-bosqich va sinovda yulduz xatolarga qarab beriladi.</p><p>Natija shu kompyuterning brauzerida saqlanadi. Kompyuterga boshqa oʻquvchi oʻtirsa, „Yangi oʻquvchi“ni bosing.</p><div class="rw"><button class="btn" id="ta">${P.open?'Bosqichlarni ketma-ket qilish':'Barcha bosqichlarni ochish'}</button><button class="btn" id="tr">Yangi oʻquvchi</button><button class="btn go" id="tc">Yopish</button></div>`);
+ $('ta').onclick=()=>{P.open=!P.open;keep();$('dlg').close();home()};$('tc').onclick=()=>$('dlg').close();$('tr').onclick=e=>{const b=e.target;if(!b.dataset.y){b.dataset.y=1;b.textContent='Natija oʻchsinmi? Ha';return}P={n:'',s:[],open:P.open};keep();$('dlg').close();home()}};
+/* ---- sound ---- */
+let ac,snd=true;const beep=k=>{if(!snd)return;try{ac=ac||new AudioContext;(k==2?[523,659,784,1047]:k?[659,880]:[220,180]).forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.1;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.08,t);g.gain.exponentialRampToValueAtTime(.001,t+.18);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.2)})}catch{}};
+$('snd').onclick=e=>{snd=!snd;e.target.textContent='Ovoz: '+(snd?'bor':'yoʻq');e.target.setAttribute('aria-pressed',snd)};
+$('mas').innerHTML=$('hero').innerHTML;
+$('nm').oninput=()=>{P.n=$('nm').value.trim();keep()};$('nm').onkeydown=e=>{if(e.key=='Enter')$('play').click()};
+$('play').onclick=()=>open(Math.min(11,nextL()));$('lv').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled)open(+b.dataset.l)};
+$('back').onclick=home;$('re').onclick=()=>open(cur);
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({P,l:$('game').hidden?-1:cur}));
+const boot=d=>{if(d?.P)P=d.P;home();if(d?.l>=0)open(d.l)};
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script>
+</body></html>
